@@ -78,7 +78,20 @@ cmk-validate-plugins
 
 ## MKP bauen und freigeben
 
-GitHub Actions baut das MKP bei Pushes auf `main`, bei Pull Requests gegen `main` und bei einem manuellen Start. Der Workflow legt im offiziellen Container `checkmk/check-mk-community:2.5.0p21` die temporäre Site `mkbuild` an. Innerhalb der Site laufen die Regressionstests, `cmk-validate-plugins` und der native Paketbau mit `mkp package`. Das Artefakt enthält MKP, SHA-256-Prüfsumme und systemd-Unit. Der Community-Container dient als Build-Umgebung. Der Laufzeittest des Inline-SNMP-Collectors erfolgt auf Ultimate.
+GitHub Actions baut das MKP bei Pushes auf `main`, bei Pull Requests gegen `main`, bei Versions-Tags und bei einem manuellen Start. Der Workflow legt im offiziellen Container `checkmk/check-mk-community:2.5.0p21` die temporäre Site `mkbuild` an. Innerhalb der Site laufen die Regressionstests, `cmk-validate-plugins` und der native Paketbau mit `mkp package`. Ein Tag-Build vergleicht den Git-Tag mit der vom MKP-Manifest vorgegebenen Paketversion. Nur wenn beides exakt übereinstimmt, veröffentlicht GitHub das MKP, die SHA-256-Prüfsumme und die systemd-Unit im Release. Der Community-Container dient als Build-Umgebung. Der Laufzeittest des Inline-SNMP-Collectors erfolgt auf Ultimate.
+
+### GitHub Release veröffentlichen
+
+1. Setze `version` in `snmp_cache.MANIFEST` auf die neue Paketversion und pushe die Änderungen auf `main`.
+2. Erstelle einen annotierten Tag mit exakt dieser Version. Für Paketversion `1.1.2` lautet der Tag `1.1.2`. Die Tag-Nachricht wird als Release-Text übernommen.
+3. Pushe den Tag. Nach dem erfolgreichen Build erscheinen MKP, Prüfsumme und systemd-Unit unter **Releases**.
+
+```bash
+git tag -a 1.1.2 -m "SNMP Cache 1.1.2"
+git push origin refs/tags/1.1.2
+```
+
+### MKP manuell bauen
 
 Das Manifest `snmp_cache.MANIFEST` liefert die Metadaten und Paketdateien. Checkmks `mkp package` erzeugt daraus `info` und `info.json`. Für einen manuellen Build nutze eine separate Build-Site. Kopiere den Ordner `lib/python3/cmk_addons/plugins/snmp_cache` in `~/local/lib/python3/cmk_addons/plugins/`. Dateien unter `libexec` werden auf der Linux-Site mit LF-Zeilenenden benötigt. Der aktive Check braucht Modus 0755. Der Collector wird vom Site-Python geladen.
 

@@ -18,7 +18,7 @@ Der Cache ist für Geräte gedacht, bei denen einzelne SNMP-Anfragen mehrere Sek
 
 ## Quickstart
 
-1. Installiere und aktiviere [das MKP](mkps/README.md) auf der Checkmk-Site, die den Host überwacht.
+1. Installiere und aktiviere [das MKP aus den GitHub Releases](https://github.com/heradon/snmp_cache/releases/latest) auf der Checkmk-Site, die den Host überwacht.
 2. Richte den [systemd-Dienst](checkmk-native-snmp-cache.service) für diese Site ein und starte ihn. Die Pfade und Befehle stehen im [Administrationshandbuch](docs/ADMIN.md#voraussetzungen-und-installation).
 3. Aktiviere natives SNMP am Host und pflege die Zugangsdaten im normalen Checkmk-Setup.
 4. Lege die Regel **Simulating SNMP by using a stored SNMP walk** für den Host an und aktiviere die Änderungen. Nach dem ersten vollständigen Abruf kannst du die normale **Service Discovery** ausführen.
@@ -50,8 +50,7 @@ Der Collector verwendet Checkmk-interne Funktionen für den Walk. Prüfe ihn vor
 lib/python3/cmk_addons/plugins/snmp_cache/  Checkmk-Plugin und Collector
 snmp_cache.MANIFEST                        Version und Dateien des MKP
 checkmk-native-snmp-cache.service          systemd-Unit für die Site monitor
-.github/workflows/build-mkp.yml             GitHub-Actions-Build
-tools/build-in-checkmk.sh                  Nativer MKP-Build in der Checkmk-Site
+.github/workflows/build-mkp.yml             Nativer MKP-Build und GitHub-Release
 mkps/                                      Ablage für gebaute Pakete
 docs/                                      Nutzer-, Admin- und Entwicklerdoku
 tests/                                     Regressionstests
