@@ -30,9 +30,10 @@ Der Cache ist für Geräte gedacht, bei denen einzelne SNMP-Anfragen mehrere Sek
 | --- | --- |
 | Cache-MKP | 1.1.1 |
 | Checkmk | 2.5.0p21 Ultimate auf Linux |
-| SNMP | v2c sowie v3 mit `authPriv`, SHA-256 und AES |
+| SNMP-Versionen | SNMPv2c und SNMPv3 |
+| SNMPv3 im Integrationstest | `authPriv` mit AES-128 und jeweils SHA-1, SHA-224, SHA-256, SHA-384, SHA-512 oder MD5 |
 
-Der Collector verwendet Checkmk-interne Funktionen für den Walk. Prüfe ihn vor einem Checkmk-Upgrade auf der Zielversion. Die geprüfte Konfiguration verwendet einen SNMPv3-Kontext pro Host. Zeitabhängige Messwerte wie Schnittstellenraten können zwischen Publikationen flach bleiben und bei einem neuen Walk springen. [Prüfbericht und Grenzen](docs/PRUEFBERICHT.md)
+Der Collector verwendet Checkmk-interne Funktionen für den Walk. Prüfe ihn vor einem Checkmk-Upgrade auf der Zielversion. Für SNMPv3 übernimmt der Cache das Authentifizierungs- und Verschlüsselungsverfahren aus der nativen Host-Konfiguration. Im Integrationstest wurde jeweils ein SNMPv3-Kontext verwendet. Zeitabhängige Messwerte wie Schnittstellenraten können zwischen Publikationen flach bleiben und bei einem neuen Walk springen. [Prüfbericht und Grenzen](docs/PRUEFBERICHT.md)
 
 ## Dokumentation
 
