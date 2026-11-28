@@ -3,7 +3,7 @@ set -euo pipefail
 
 site=mkbuild
 omd version
-omd create --no-tmpfs --no-autostart "$site"
+omd create --no-tmpfs --no-autostart "$site" | sed "/cmkadmin with password:/d"
 
 site_root="/omd/sites/$site"
 plugin_root="$site_root/local/lib/python3/cmk_addons/plugins"
@@ -11,6 +11,9 @@ install -d -o "$site" -g "$site" "$plugin_root"
 cp -a /src/lib/python3/cmk_addons/plugins/snmp_cache "$plugin_root/"
 chown -R "$site:$site" "$plugin_root/snmp_cache"
 chmod 0755 "$plugin_root/snmp_cache/libexec/check_snmp_cache_age"
+
+omd start "$site" redis
+omd start "$site" automation-helper
 
 su - "$site" -s /bin/bash <<'SITE'
 set -euo pipefail
