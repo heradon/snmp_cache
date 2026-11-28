@@ -13,22 +13,20 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
         with:
           persist-credentials: false
 
-      - name: Run portable tests
+      - name: Build and validate in Checkmk 2.5.0p21
         run: |
-          python3 -B -m unittest discover -s tests -p test_cache_age.py -v
-          python3 -B -m unittest discover -s tests -p test_build_mkp.py -v
-
-      - name: Build MKP and compute SHA-256
-        run: |
-          python3 -B tools/build_mkp.py --output-dir build
-          cd build
-          sha256sum ./*.mkp > SHA256SUMS
+          mkdir -p build
+          docker run --rm --entrypoint /bin/bash \
+            --mount "type=bind,source=$PWD,target=/src,readonly" \
+            --mount "type=bind,source=$PWD/build,target=/out" \
+            checkmk/check-mk-community:2.5.0p21 /src/tools/build-in-checkmk.sh
 
       - name: Upload MKP and checksum
         uses: actions/upload-artifact@v7

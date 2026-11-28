@@ -78,9 +78,9 @@ cmk-validate-plugins
 
 ## MKP bauen und freigeben
 
-GitHub Actions baut das MKP bei Pushes auf `main`, bei Pull Requests gegen `main` und bei einem manuellen Start. Der Workflow prüft das Paketformat sowie den Alterscheck und lädt MKP, SHA-256-Prüfsumme und systemd-Unit als Artefakt hoch. Die Tests mit Checkmk-internen Modulen laufen separat auf einer Checkmk-Site.
+GitHub Actions baut das MKP bei Pushes auf `main`, bei Pull Requests gegen `main` und bei einem manuellen Start. Der Workflow legt im offiziellen Container `checkmk/check-mk-community:2.5.0p21` die temporäre Site `mkbuild` an. Innerhalb der Site laufen die Regressionstests, `cmk-validate-plugins` und der native Paketbau mit `mkp package`. Das Artefakt enthält MKP, SHA-256-Prüfsumme und systemd-Unit. Der Community-Container dient als Build-Umgebung. Der Laufzeittest des Inline-SNMP-Collectors erfolgt auf Ultimate.
 
-Lokal erzeugt `python3 tools/build_mkp.py` dasselbe Paketformat im Ordner `mkps/`. Der Builder nimmt Autor, Version und Dateiliste aus `snmp_cache.MANIFEST` und schreibt daraus `info` und `info.json`. Für einen Gegencheck mit Checkmks Werkzeugen nutze eine passende Build-Site. Kopiere den Ordner `lib/python3/cmk_addons/plugins/snmp_cache` in `~/local/lib/python3/cmk_addons/plugins/`. Dateien unter `libexec` werden auf der Linux-Site mit LF-Zeilenenden benötigt. Der aktive Check braucht Modus 0755. Der Collector wird vom Site-Python geladen.
+Das Manifest `snmp_cache.MANIFEST` liefert die Metadaten und Paketdateien. Checkmks `mkp package` erzeugt daraus `info` und `info.json`. Für einen manuellen Build nutze eine separate Build-Site. Kopiere den Ordner `lib/python3/cmk_addons/plugins/snmp_cache` in `~/local/lib/python3/cmk_addons/plugins/`. Dateien unter `libexec` werden auf der Linux-Site mit LF-Zeilenenden benötigt. Der aktive Check braucht Modus 0755. Der Collector wird vom Site-Python geladen.
 
 ```bash
 chmod 755 ~/local/lib/python3/cmk_addons/plugins/snmp_cache/libexec/check_snmp_cache_age

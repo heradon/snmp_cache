@@ -51,7 +51,7 @@ lib/python3/cmk_addons/plugins/snmp_cache/  Checkmk-Plugin und Collector
 snmp_cache.MANIFEST                        Version und Dateien des MKP
 checkmk-native-snmp-cache.service          systemd-Unit für die Site monitor
 .github/workflows/build-mkp.yml             GitHub-Actions-Build
-tools/build_mkp.py                         Lokaler Paketbau
+tools/build-in-checkmk.sh                  Nativer MKP-Build in der Checkmk-Site
 mkps/                                      Ablage für gebaute Pakete
 docs/                                      Nutzer-, Admin- und Entwicklerdoku
 tests/                                     Regressionstests
