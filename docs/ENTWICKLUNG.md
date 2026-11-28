@@ -6,11 +6,12 @@ Das MKP verbindet das eingebaute Stored-Walk-Backend von Checkmk mit einem Hinte
 
 | Datei | Aufgabe |
 | --- | --- |
-| `snmp_cache/libexec/snmp_cache.py` | Ermittelt Hosts, plant Abrufe, erstellt vollständige Walks und zieht abgelaufene Dateien zurück. |
-| `snmp_cache/libexec/check_snmp_cache_age` | Aktiver Check für das Alter des Dateistands, inklusive Exitcodes und Performance-Daten. |
-| `snmp_cache/rulesets/cache_age.py` | Checkmk-Formular für WARN und CRIT in Sekunden mit Validierung. |
-| `snmp_cache/server_side_calls/cache_age.py` | Erzeugt den Check-Aufruf mit den Regelwerten und dem Checkmk-Hostnamen. |
+| `lib/python3/cmk_addons/plugins/snmp_cache/libexec/snmp_cache.py` | Ermittelt Hosts, plant Abrufe, erstellt vollständige Walks und zieht abgelaufene Dateien zurück. |
+| `lib/python3/cmk_addons/plugins/snmp_cache/libexec/check_snmp_cache_age` | Aktiver Check für das Alter des Dateistands, inklusive Exitcodes und Performance-Daten. |
+| `lib/python3/cmk_addons/plugins/snmp_cache/rulesets/cache_age.py` | Checkmk-Formular für WARN und CRIT in Sekunden mit Validierung. |
+| `lib/python3/cmk_addons/plugins/snmp_cache/server_side_calls/cache_age.py` | Erzeugt den Check-Aufruf mit den Regelwerten und dem Checkmk-Hostnamen. |
 | `checkmk-native-snmp-cache.service` | Startet den Collector als Site-Benutzer in dessen Checkmk-Umgebung. |
+| `snmp_cache.MANIFEST` | Versionierte Paket-Metadaten und Liste der Checkmk-Dateien. |
 | `tests/` | Regressionstests für Dateilebenszyklus, Fehlerfälle, Locking und Alterscheck. |
 
 ## Datenfluss
@@ -77,16 +78,15 @@ cmk-validate-plugins
 
 ## MKP bauen und freigeben
 
-Baue ein Release vorzugsweise in einer separaten Build-Site mit passender Checkmk-Version. Kopiere den Ordner `snmp_cache` in `~/local/lib/python3/cmk_addons/plugins/`. Dateien unter `libexec` werden auf der Linux-Site mit LF-Zeilenenden benötigt. Der aktive Check braucht Modus 0755. Der Collector wird vom Site-Python geladen.
+Baue ein Release vorzugsweise in einer separaten Build-Site mit passender Checkmk-Version. Kopiere den Ordner `lib/python3/cmk_addons/plugins/snmp_cache` in `~/local/lib/python3/cmk_addons/plugins/`. Dateien unter `libexec` werden auf der Linux-Site mit LF-Zeilenenden benötigt. Der aktive Check braucht Modus 0755. Der Collector wird vom Site-Python geladen.
 
 ```bash
 chmod 755 ~/local/lib/python3/cmk_addons/plugins/snmp_cache/libexec/check_snmp_cache_age
 cmk-validate-plugins
-mkp template snmp_cache > snmp_cache.manifest
 # Titel, Version, Produktbeschreibung und die vier Paketdateien im Manifest prüfen.
-mkp package snmp_cache.manifest
+mkp package snmp_cache.MANIFEST
 mkp list
 mkp show snmp_cache
 ```
 
-`mkp package` kann auf der verwendeten Checkmk-Version die Version direkt in der Build-Site aktivieren. Exportiere das erzeugte Paket aus `~/local/share/check_mk/enabled_packages/` und notiere dessen SHA-256. Halte Unit, Dokumentation und Regressionstests im Projektbaum zusammen mit dem passenden MKP. Die Unit wird separat installiert.
+`mkp package` kann auf der verwendeten Checkmk-Version die Version direkt in der Build-Site aktivieren. Exportiere das erzeugte Paket aus `~/local/share/check_mk/enabled_packages/` und notiere dessen SHA-256. Halte Unit, Dokumentation und Regressionstests im Projektbaum. Lege das gebaute MKP unter `mkps/` ab. Die Unit wird separat installiert.

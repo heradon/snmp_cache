@@ -8,7 +8,7 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock, patch
 
-COLLECTOR = Path(__file__).resolve().parents[1] / "snmp_cache/libexec/snmp_cache.py"
+COLLECTOR = Path(__file__).resolve().parents[1] / "lib/python3/cmk_addons/plugins/snmp_cache/libexec/snmp_cache.py"
 
 
 class CollectorTest(unittest.TestCase):

@@ -1,0 +1,14 @@
+{'author': 'Local Checkmk integration',
+ 'description': 'Refreshes native stored SNMP walks and monitors the age of '
+                'the last complete walk.',
+ 'download_url': '',
+ 'files': {'cmk_addons_plugins': ['snmp_cache/libexec/check_snmp_cache_age',
+                                  'snmp_cache/libexec/snmp_cache.py',
+                                  'snmp_cache/rulesets/cache_age.py',
+                                  'snmp_cache/server_side_calls/cache_age.py']},
+ 'name': 'snmp_cache',
+ 'title': 'Native SNMP Walk Cache',
+ 'version': '1.1.1',
+ 'version.min_required': '2.5.0p21',
+ 'version.packaged': 'cmk-mkp-tool 3.0.0',
+ 'version.usable_until': None}

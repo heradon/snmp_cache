@@ -1,8 +1,8 @@
 # MKP build outputs
-/dist/
 /build/
 *.mkp
 *.manifest
+!/snmp_cache.MANIFEST
 
 # Python bytecode, environments and tool caches
 __pycache__/

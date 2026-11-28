@@ -5,5 +5,6 @@
 *.md text eol=lf
 .gitattributes text eol=lf
 .gitignore text eol=lf
-snmp_cache/libexec/check_snmp_cache_age text eol=lf
+lib/python3/cmk_addons/plugins/snmp_cache/libexec/check_snmp_cache_age text eol=lf
+*.MANIFEST text eol=lf
 *.mkp binary
