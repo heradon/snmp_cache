@@ -28,7 +28,7 @@ Der Cache ist für Geräte gedacht, bei denen einzelne SNMP-Anfragen mehrere Sek
 
 | Komponente | Geprüfter Stand |
 | --- | --- |
-| Cache-MKP | 1.1.1 |
+| Cache-MKP | 1.1.2. Gegenüber dem geprüften 1.1.1 wurden Paketierung und Metadaten geändert. |
 | Checkmk | 2.5.0p21 Ultimate auf Linux |
 | SNMP-Versionen | SNMPv2c und SNMPv3 |
 | SNMPv3 im Integrationstest | `authPriv` mit AES-128 und jeweils SHA-1, SHA-224, SHA-256, SHA-384, SHA-512 oder MD5 |
@@ -50,6 +50,8 @@ Der Collector verwendet Checkmk-interne Funktionen für den Walk. Prüfe ihn vor
 lib/python3/cmk_addons/plugins/snmp_cache/  Checkmk-Plugin und Collector
 snmp_cache.MANIFEST                        Version und Dateien des MKP
 checkmk-native-snmp-cache.service          systemd-Unit für die Site monitor
+.github/workflows/build-mkp.yml             GitHub-Actions-Build
+tools/build_mkp.py                         Lokaler Paketbau
 mkps/                                      Ablage für gebaute Pakete
 docs/                                      Nutzer-, Admin- und Entwicklerdoku
 tests/                                     Regressionstests

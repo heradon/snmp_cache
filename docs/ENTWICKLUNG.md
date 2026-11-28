@@ -78,11 +78,14 @@ cmk-validate-plugins
 
 ## MKP bauen und freigeben
 
-Baue ein Release vorzugsweise in einer separaten Build-Site mit passender Checkmk-Version. Kopiere den Ordner `lib/python3/cmk_addons/plugins/snmp_cache` in `~/local/lib/python3/cmk_addons/plugins/`. Dateien unter `libexec` werden auf der Linux-Site mit LF-Zeilenenden benötigt. Der aktive Check braucht Modus 0755. Der Collector wird vom Site-Python geladen.
+GitHub Actions baut das MKP bei Pushes auf `main`, bei Pull Requests gegen `main` und bei einem manuellen Start. Der Workflow prüft das Paketformat sowie den Alterscheck und lädt MKP, SHA-256-Prüfsumme und systemd-Unit als Artefakt hoch. Die Tests mit Checkmk-internen Modulen laufen separat auf einer Checkmk-Site.
+
+Lokal erzeugt `python3 tools/build_mkp.py` dasselbe Paketformat im Ordner `mkps/`. Der Builder nimmt Autor, Version und Dateiliste aus `snmp_cache.MANIFEST` und schreibt daraus `info` und `info.json`. Für einen Gegencheck mit Checkmks Werkzeugen nutze eine passende Build-Site. Kopiere den Ordner `lib/python3/cmk_addons/plugins/snmp_cache` in `~/local/lib/python3/cmk_addons/plugins/`. Dateien unter `libexec` werden auf der Linux-Site mit LF-Zeilenenden benötigt. Der aktive Check braucht Modus 0755. Der Collector wird vom Site-Python geladen.
 
 ```bash
 chmod 755 ~/local/lib/python3/cmk_addons/plugins/snmp_cache/libexec/check_snmp_cache_age
 cmk-validate-plugins
+mkp inspect /pfad/zum/snmp_cache-1.1.2.mkp
 # Titel, Version, Produktbeschreibung und die vier Paketdateien im Manifest prüfen.
 mkp package snmp_cache.MANIFEST
 mkp list

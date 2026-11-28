@@ -10,8 +10,8 @@ Der Collector und der Monitoring-Core laufen auf der ausführenden Checkmk-Site.
 
 ```bash
 sudo -iu monitor
-mkp add /pfad/zum/snmp_cache-1.1.1.mkp
-mkp enable snmp_cache 1.1.1
+mkp add /pfad/zum/snmp_cache-1.1.2.mkp
+mkp enable snmp_cache 1.1.2
 mkp list
 cmk-validate-plugins
 exit
