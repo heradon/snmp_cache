@@ -91,6 +91,8 @@ git tag -a 1.1.2 -m "SNMP Cache 1.1.2"
 git push origin refs/tags/1.1.2
 ```
 
+Falls nur die Veröffentlichung scheitert, starte **Build Checkmk MKP** auf `main` manuell mit dem vorhandenen Tag im Feld `release_tag`. Der Workflow prüft und baut den getaggten Stand erneut.
+
 ### MKP manuell bauen
 
 Das Manifest `snmp_cache.MANIFEST` liefert die Metadaten und Paketdateien. Checkmks `mkp package` erzeugt daraus `info` und `info.json`. Für einen manuellen Build nutze eine separate Build-Site. Kopiere den Ordner `lib/python3/cmk_addons/plugins/snmp_cache` in `~/local/lib/python3/cmk_addons/plugins/`. Dateien unter `libexec` werden auf der Linux-Site mit LF-Zeilenenden benötigt. Der aktive Check braucht Modus 0755. Der Collector wird vom Site-Python geladen.
