@@ -1,0 +1,17 @@
+[Unit]
+Description=Native SNMP walk cache for Checkmk site monitor
+After=network.target
+
+[Service]
+Type=simple
+User=monitor
+Group=monitor
+WorkingDirectory=/omd/sites/monitor
+UMask=0077
+ExecStart=/bin/bash -lc 'exec python3 /omd/sites/monitor/local/lib/python3/cmk_addons/plugins/snmp_cache/libexec/snmp_cache.py'
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

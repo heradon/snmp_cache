@@ -1,0 +1,36 @@
+# MKP build outputs
+/dist/
+/build/
+*.mkp
+*.manifest
+
+# Python bytecode, environments and tool caches
+__pycache__/
+*.py[cod]
+/.venv/
+/venv/
+/.pytest_cache/
+/.mypy_cache/
+/.ruff_cache/
+.coverage
+/htmlcov/
+
+# Local configuration, credentials and runtime SNMP data
+.env
+.env.*
+!.env.example
+/secrets/
+/var/
+/walks/
+/snmpwalks/
+*.snmpwalk
+*.log
+
+# Local editor and OS files
+/.idea/
+/.vscode/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini

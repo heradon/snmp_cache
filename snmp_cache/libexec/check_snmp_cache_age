@@ -1,0 +1,63 @@
+#!/usr/bin/env python3
+import argparse
+import os
+from pathlib import Path
+import stat
+import sys
+import time
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("warning", type=int)
+    parser.add_argument("critical", type=int)
+    parser.add_argument("host")
+    args = parser.parse_args()
+
+    if not 0 < args.warning < args.critical <= 900:
+        print("UNKNOWN - thresholds must satisfy 0 < WARN < CRIT <= 900 seconds")
+        return 3
+    if args.host in ("", ".", "..") or Path(args.host).name != args.host:
+        print("UNKNOWN - invalid host name")
+        return 3
+
+    if not (site_root := os.environ.get("OMD_ROOT")):
+        print("UNKNOWN - OMD_ROOT is missing")
+        return 3
+
+    cache = Path(site_root) / "var" / "check_mk" / "snmpwalks" / args.host
+    withdrawn = False
+    try:
+        try:
+            info = cache.stat()
+        except FileNotFoundError:
+            withdrawn = True
+            info = cache.with_name(f".stale-{cache.name}").stat()
+    except FileNotFoundError:
+        print("CRIT - No complete SNMP walk in the cache")
+        return 2
+    except OSError:
+        print("UNKNOWN - Cannot read the stored SNMP walk metadata")
+        return 3
+
+    if not stat.S_ISREG(info.st_mode):
+        print("UNKNOWN - Stored SNMP walk is not a regular file")
+        return 3
+    if info.st_size == 0:
+        print("CRIT - SNMP walk is empty")
+        return 2
+
+    elapsed = time.time() - info.st_mtime
+    if elapsed < -60:
+        print("UNKNOWN - Stored SNMP walk timestamp is in the future")
+        return 3
+    age = max(0, int(elapsed))
+    state = 2 if withdrawn or age >= args.critical else 1 if age >= args.warning else 0
+    previous = " (expired walk withdrawn)" if withdrawn else ""
+    print(f"{('OK', 'WARN', 'CRIT')[state]} - Last complete SNMP walk: {age} s old{previous}"
+          f" | cache_age={age}s;{args.warning};{args.critical};0;")
+    return state
+
+
+if __name__ == "__main__":
+    sys.exit(main())
